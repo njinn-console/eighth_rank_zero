@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b11">
+<meta name="description" content="EIGHTH RANK // ZERO — 3D cyber chess. Infiltrate, outmaneuver, and checkmate.">
+<title>Eighth Rank // Zero — Cyber Chess</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bootScreen" class="boot-screen" role="status" aria-label="Loading Eighth Rank Zero">
+  <canvas id="matrixRain" aria-hidden="true"></canvas>
+  <div class="boot-vignette"></div>
+  <div class="boot-core"><div class="boot-mark"><span></span></div><div class="boot-brand">EIGHTH RANK <span>//</span> ZERO</div><div class="boot-sub">CYBER CHESS</div><div class="boot-progress" aria-hidden="true"><i></i></div><div class="boot-status" id="bootStatus">INITIALIZING ARENA</div></div>
+</div>
+<script src="loader.js"></script>
+<header class="topbar">
+  <div class="brand"><div class="logo"><span></span><span></span><span></span></div><div><h1><span class="brand-name">EIGHTH RANK</span> <span class="brand-slash">//</span> <span class="brand-zero">ZERO</span></h1><p>CYBER CHESS</p></div></div>
+  <nav class="main-nav" aria-label="Game navigation"><a href="#play" id="navPlay" class="active">Arena</a><a href="#network" id="navNetwork">Network</a><a href="#stats" id="navStats">Stats</a></nav><div class="account-actions"><a class="account-link" href="#login" id="accountLink"><span class="status-light"></span><span id="accountName">Login</span></a>
+  <button class="icon-btn help-btn" id="help" aria-label="Game instructions"><span>?</span> <span class="help-text">How to play</span></button></div>
+</header>
+<main id="arenaPage">
+  <section class="game-heading">
+    <div><div class="eyebrow"><span class="bar-line"></span> TACTICAL NETWORK WARFARE</div><h2>Neural <span>Conflict</span></h2><p>Two hackers. One network. Checkmate the system.</p></div>
+    <div class="mode-control"><label for="mode">OPPONENT</label><select id="mode"><option value="ai">AI Hacker</option><option value="local">Local 2-player</option><option value="online" hidden>Online match</option></select></div>
+  </section>
+  <div class="layout">
+    <aside class="left-panel">
+      <div class="panel-section section-title"><h3>OPERATORS</h3><span class="tiny-code">[ 02 ]</span></div>
+      <div class="operator pink" id="blackCard"><div class="operator-top"><div class="avatar pink-avatar"><i></i><b></b><em></em></div><div><div class="operator-label" id="blackLabel">AI / PURPLE</div><h4 id="blackName">PHANTOM</h4><div class="identity">Intrusion specialist</div></div></div><div class="operator-stats"><span>CAPTURED</span><b id="blackScore">0</b></div><div class="capture-list" id="blackCaptures">—</div></div>
+      <div class="vs"><span></span> VS <span></span></div>
+      <div class="operator cyan active" id="whiteCard"><div class="operator-top"><div class="avatar cyan-avatar"><i></i><b></b><em></em></div><div><div class="operator-label" id="whiteLabel">YOU / GREEN</div><h4 id="whiteName">GHOST</h4><div class="identity">Network defender</div></div></div><div class="operator-stats"><span>CAPTURED</span><b id="whiteScore">0</b></div><div class="capture-list" id="whiteCaptures">—</div></div>
+      <div class="protocol"><div class="protocol-title" id="connectionLabel"><span class="status-light"></span> MATCH CONNECTION</div><div class="meter"><span></span></div><p id="connectionDetail">Local browser arena</p></div>
+    </aside>
+    <section class="arena">
+      <div class="arena-top"><div class="arena-title"><span class="cube-icon">◇</span><div><h3>BATTLE GRID</h3><span>8 × 8 / 3D TACTICAL VIEW</span></div></div><div class="turn-chip" id="turnChip"><i></i><span id="turnLabel">GHOST'S TURN</span></div></div>
+      <div class="visual" id="visual"><div class="arena-corner tl"></div><div class="arena-corner tr"></div><div class="arena-corner bl"></div><div class="arena-corner br"></div><canvas id="board" aria-label="Interactive three-dimensional chess board" tabindex="0"></canvas><div class="render-label"><span></span> LIVE RENDER</div><div class="view-label" id="viewLabel">PERSPECTIVE / 3D</div></div>
+      <div class="arena-bottom"><div class="message" id="message"><span class="prompt">›</span> Select a green piece to begin.</div><div class="camera-controls"><button id="rotateLeft" class="icon-btn" title="Rotate left" aria-label="Rotate left">↶</button><button id="rotateRight" class="icon-btn" title="Rotate right" aria-label="Rotate right">↷</button><button id="topView" class="icon-btn" title="Switch top view" aria-label="Switch top view">⊞</button><button id="flip" class="icon-btn" title="Flip board" aria-label="Flip board">⇅</button></div></div>
+    </section>
+    <aside class="right-panel">
+      <div class="panel-section section-title"><h3>INTRUSION LOG</h3><span class="tiny-code" id="moveCount">00</span></div>
+      <div class="log-table"><div class="log-head"><span>TURN</span><span class="cyan-text" id="logWhite">GHOST</span><span class="pink-text" id="logBlack">PHANTOM</span></div><div id="logRows" class="log-rows"><div class="empty-log"><span class="prompt">_</span> Awaiting first move.</div></div></div>
+      <div class="panel-section section-title controls-title"><h3>MISSION CONTROL</h3></div>
+      <div class="game-controls"><label id="difficultyWrap">AI DIFFICULTY<select id="difficulty"><option value="1">Recruit</option><option selected value="2">Operator</option><option value="3">Elite</option></select></label><button id="undo" class="secondary-button"><span>↶</span> Undo move</button><button id="newGame" class="primary-button"><span>⟳</span> New operation</button></div>
+      <div class="terminal"><div><span class="terminal-dot"></span> ENGINE STATUS</div><p><span>&gt;</span> PYTHON CORE READY<br><span>&gt;</span> CHESS PROTOCOL ACTIVE</p></div>
+    </aside>
+  </div>
+  <footer><span><b>EIGHTH RANK // ZERO</b> / Made by NJINN.CONSOLE</span><span>SELECT PIECE <i></i> SELECT DESTINATION <i></i> CHECKMATE</span><span id="sessionFooter">LOCAL AUTOSAVE</span></footer>
+</main>
+<main id="networkPage" class="subpage" hidden>
+<section class="subheading"><div><div class="eyebrow"><span class="bar-line"></span> MULTIPLAYER NETWORK</div><h2>Connect <span>&amp; compete</span></h2><p>Find a live opponent, challenge a friend, or return to your active battle.</p></div><a class="secondary-button" href="#play" id="practiceLink">Practice arena</a></section>
+<div id="networkGate" class="surface gate" hidden><div class="gate-icon">◈</div><h3>Enter the network</h3><p>Sign in and register your hacker handle to play online.</p><a class="primary-button" href="#login">Login / Register</a></div>
+<div id="networkContent" hidden>
+<div class="network-grid">
+<section class="surface matchmaking"><div class="panel-section section-title"><h3>RANDOM MATCHMAKING</h3><span class="status-light"></span></div><div class="network-body"><div class="network-visual"><div class="radar"><span></span><i></i><b></b></div><div><h3>Find a rival</h3><p>Match with another player searching for a battle.</p></div></div><div id="queueStatus" class="notice">Ready to search.</div><div class="network-actions"><button class="primary-button" id="findMatch">Find match</button><button class="secondary-button" id="cancelMatch" hidden>Cancel search</button></div></div></section>
+<section class="surface active-operation"><div class="panel-section section-title"><h3>ACTIVE OPERATION</h3></div><div class="network-body"><div class="network-visual"><div class="operator-icon">⬡</div><div><h3 id="activeTitle">No active match</h3><p id="activeDescription">Challenge a friend or enter matchmaking.</p></div></div><button class="primary-button" id="resumeMatch" disabled>Resume match</button></div></section>
+<section class="surface friends"><div class="panel-section section-title"><h3>FRIEND NETWORK</h3><span class="tiny-code" id="friendCount">0</span></div><div class="network-body"><form id="friendSearch" class="search-form"><label for="searchHandle">Find a hacker by handle</label><div class="search-row"><input id="searchHandle" placeholder="e.g. nullbyte" autocomplete="off" maxlength="20" required minlength="2"><button class="secondary-button" type="submit">Search</button></div></form><div id="searchResults" class="list-area"></div><h4 class="list-heading">YOUR FRIENDS</h4><div id="friendList" class="list-area"></div><h4 class="list-heading">FRIEND REQUESTS</h4><div id="friendRequests" class="list-area"></div></div></section>
+<section class="surface challenges"><div class="panel-section section-title"><h3>CHALLENGES</h3><span class="tiny-code" id="challengeCount">0</span></div><div class="network-body"><p class="muted">Send a challenge to an accepted friend. Once they accept, your game begins.</p><div id="challengeList" class="list-area"></div></div></section>
+</div><div id="networkNotice" class="notice" role="status" hidden></div>
+</div></main>
+<main id="statsPage" class="subpage" hidden>
+<section class="subheading"><div><div class="eyebrow"><span class="bar-line"></span> PLAYER INTELLIGENCE</div><h2>Battle <span>record</span></h2><p>Your online wins, losses and completed operations.</p></div><a class="secondary-button" href="#network">Find opponent</a></section>
+<div id="statsGate" class="surface gate" hidden><div class="gate-icon">▥</div><h3>Unlock your record</h3><p>Register a hacker handle to track your online matches.</p><a class="primary-button" href="#login">Login / Register</a></div>
+<div id="statsContent" hidden><section class="stat-grid"><div class="surface stat-card"><span>GAMES PLAYED</span><strong id="statGames">0</strong></div><div class="surface stat-card win"><span>WINS</span><strong id="statWins">0</strong></div><div class="surface stat-card loss"><span>LOSSES</span><strong id="statLosses">0</strong></div><div class="surface stat-card"><span>DRAWS</span><strong id="statDraws">0</strong></div><div class="surface stat-card"><span>WIN RATE</span><strong id="statRate">0%</strong></div></section><section class="surface history-panel"><div class="panel-section section-title"><h3>RECENT OPERATIONS</h3><span class="tiny-code">ONLINE</span></div><div class="network-body"><p class="muted">Online friend and random matches count toward your record. Solo practice and local games are unranked.</p><div class="stats-table"><table><thead><tr><th>OPPONENT</th><th>RESULT</th><th>FINISH</th><th>MODE</th><th>DATE</th></tr></thead><tbody id="statsRows"></tbody></table></div><p id="statsEmpty" class="notice">No completed online games yet.</p></div></section><p id="statsNotice" class="notice" role="status" hidden></p></div></main>
+<main id="loginPage" class="subpage auth-page" hidden>
+<div class="auth-art"><div class="auth-illustration"><div class="auth-orbit o1"></div><div class="auth-orbit o2"></div><div class="auth-orbit o3"></div><div class="auth-core">◇</div><div class="auth-scan"></div></div><div class="eyebrow"><span class="bar-line"></span> NETWORK ACCESS</div><h2>Become a <span>hacker.</span></h2><p>Register your identity. Build your friend network. Dominate the battle grid.</p></div>
+<section class="surface auth-card"><div class="panel-section section-title"><h3>OPERATOR AUTHENTICATION</h3><span class="status-light"></span></div><div class="auth-body">
+<div id="authLoading"><h3>Connecting…</h3></div>
+<div id="authSignedOut" hidden><h3 id="portableAuthTitle">Login</h3><p>Sign in to your hacker account, or create a new identity.</p><form id="localLoginForm"><label for="localLoginHandle">HACKER HANDLE</label><input id="localLoginHandle" name="handle" required autocomplete="username" pattern="[A-Za-z0-9_]{3,20}" minlength="3" maxlength="20"><label for="localLoginPassword">PASSWORD</label><input id="localLoginPassword" type="password" name="password" required minlength="12" maxlength="128" autocomplete="current-password"><button class="primary-button" type="submit">Sign in</button></form><form id="localRegisterForm" hidden><label for="localRegisterHandle">NEW HACKER HANDLE</label><input id="localRegisterHandle" name="handle" required autocomplete="username" pattern="[A-Za-z0-9_]{3,20}" minlength="3" maxlength="20" placeholder="nullbyte"><label for="localRegisterPassword">PASSWORD (12+ CHARACTERS)</label><input id="localRegisterPassword" type="password" name="password" required minlength="12" maxlength="128" autocomplete="new-password"><button class="primary-button" type="submit">Create account</button></form><button type="button" class="secondary-button" id="accountToggle">New player? Create account</button><a href="#play" class="secondary-button">Play offline instead</a></div>
+<div id="authRegister" hidden><h3>Register your handle</h3><p>Choose the name other hackers will see. Your email will not be shown in the game.</p><form id="registerForm"><label for="handle">HACKER HANDLE</label><input id="handle" placeholder="nullbyte" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocomplete="nickname"><small>3–20 letters, numbers or underscores.</small><button type="submit" class="primary-button">Create profile</button></form><button type="button" class="secondary-button" data-local-logout>Sign out</button></div>
+<div id="authProfile" hidden><h3 id="profileHandle">Your profile</h3><p>Your hacker identity is online and ready for combat.</p><a href="#network" class="primary-button">Enter the network</a><a href="#stats" class="secondary-button">View battle record</a><button type="button" class="secondary-button" data-local-logout>Sign out</button></div>
+<p id="authNotice" class="notice" role="status" hidden></p>
+</div></section></main>
+<dialog id="modal"><div class="dialog-head"><h3 id="modalTitle">How to play</h3><button id="closeModal" class="icon-btn" aria-label="Close">×</button></div><div id="modalContent"></div></dialog>
+<script src="engine.js"></script><script src="arena.js"></script><script src="game.js"></script><script src="network.js"></script><script src="portable-auth.js"></script>
+</body></html>
