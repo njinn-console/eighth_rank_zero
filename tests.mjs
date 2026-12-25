@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import app from './dist/server/index.js';
+import app from './index.js';
 import {createDB} from './test-db.mjs';
 const DB=createDB(),env={DB};
 const base='https://game.example';

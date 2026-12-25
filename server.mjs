@@ -4,7 +4,7 @@ import {randomBytes,randomUUID,scrypt as scryptCallback,timingSafeEqual,createHa
 import {promisify} from 'node:util';
 import {mkdirSync,readFileSync} from 'node:fs';
 import {dirname,resolve} from 'node:path';
-import app from './dist/server/index.js';
+import app from './index.js';
 
 const scrypt=promisify(scryptCallback),port=Number(process.env.PORT||3000),host=process.env.HOST||'0.0.0.0';
 const configured=process.env.PUBLIC_URL?new URL(process.env.PUBLIC_URL):null;
