@@ -9,7 +9,7 @@ import app from './dist/server/index.js';
 const scrypt=promisify(scryptCallback),port=Number(process.env.PORT||3000),host=process.env.HOST||'0.0.0.0';
 const configured=process.env.PUBLIC_URL?new URL(process.env.PUBLIC_URL):null;
 if(configured&&(configured.protocol!=='https:'||configured.pathname!=='/'||configured.search||configured.hash))throw Error('PUBLIC_URL must be an HTTPS origin, e.g. https://chess.example.com');
-if(!configured&&!['0.0.0.0','localhost','::1'].includes(host))throw Error('Set PUBLIC_URL to your HTTPS domain when binding publicly.');
+if(!configured&&!['0.0.0.0'].includes(host))throw Error('Set PUBLIC_URL to your HTTPS domain when binding publicly.');
 const dbPath=resolve(process.env.DB_PATH||'data/eighth-rank.sqlite');mkdirSync(dirname(dbPath),{recursive:true});
 const sqlite=new DatabaseSync(dbPath);sqlite.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
 const migration=readFileSync(new URL('./drizzle/0000_network.sql',import.meta.url),'utf8');
@@ -33,6 +33,9 @@ function newSession(id,req){const token=randomBytes(32).toString('hex');const pr
 function send(res,data,code=200,setCookie){res.statusCode=code;res.setHeader('Content-Type','application/json; charset=utf-8');res.setHeader('Cache-Control','no-store');if(setCookie)res.setHeader('Set-Cookie',setCookie);res.end(JSON.stringify(data))}
 function getOrigin(req){if(configured)return configured.origin;const h=req.headers.host||('localhost:'+port);if(!/^(localhost|0\.0\.0\.0|\[::1\])(?::\d+)?$/i.test(h))return null;return 'http://'+h}
 const attempts=new Map();let hashesRunning=0;
+app.listen(port, "0.0.0.0", () => {
+  console.log(`Listening on port ${port}`);
+});
 function rate(key,max,span){let t=Date.now(),v=attempts.get(key);if(!v||v.end<t)v={n:0,end:t+span};v.n++;attempts.set(key,v);if(attempts.size>3000){for(let [k,r] of attempts)if(r.end<t)attempts.delete(k);if(attempts.size>5000)attempts.delete(attempts.keys().next().value)}return v.n<=max}
 async function derive(password,salt){if(hashesRunning>=6)throw Object.assign(new Error('Authentication is busy. Try again shortly.'),{status:429});hashesRunning++;try{return await scrypt(password,salt,64,{N:32768,r:8,p:1,maxmem:64*1024*1024})}finally{hashesRunning--}}
 async function authenticate(req,res,path,body){
